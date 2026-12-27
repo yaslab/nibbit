@@ -7,3 +7,21 @@ import Testing
     // Swift Testing Documentation
     // https://swiftpackageindex.com/swiftlang/swift-testing/documentation
 }
+
+@Test func greetingContainsName() {
+    #expect(greeting(for: "Nibbit") == "Hello, Nibbit!")
+}
+
+@Test(arguments: [" Nibbit ", "\nNibbit\n", " \t\r\nNibbit\n "])
+func greetingTrimsName(name: String) {
+    #expect(greeting(for: name) == "Hello, Nibbit!")
+}
+
+@Test func greetingKeepsWhitespaceInsideName() {
+    #expect(greeting(for: " Nibbit Kit ") == "Hello, Nibbit Kit!")
+}
+
+@Test(arguments: ["", "   ", "\n", " \t\r\n "])
+func greetingForEmptyNameUsesWorld(name: String) {
+    #expect(greeting(for: name) == "Hello, world!")
+}
